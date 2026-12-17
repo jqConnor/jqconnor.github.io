@@ -1,64 +1,222 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>jqConnor's web</title>
   <link rel="stylesheet" href="assets/style.css">
-  <!-- The following two line of script ensures the ability to write LaTeX-->
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      startup: {
+        typeset: false,
+        ready: () => {
+          window.MathJax.startup.defaultReady();
+          if (document.body.classList.contains('unlocked')) {
+            const el = document.getElementById('tomb-interior');
+            if (el) window.MathJax.typesetPromise([el]).catch(() => {});
+          }
+        }
+      }
+    };
+  </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="assets/script.js" defer></script>
 </head>
 
-<body>  
-  <header>
-    <h1>Here lies Jingquan Cao's trivial pursuit for a mathematics career</h1>
-    <h1>2018 Sep to 2026 Aug </h1>
-    <p>a failed mathematician wannabe</p>
+<body>
+  <!-- Secret word to enter the tomb: math73 (desktop: type it anywhere; mobile: tap "wannabe" three times) -->
+
+  <!-- Tombstone front page -->
+  <header id="tombstone" class="tombstone">
+    <div class="tomb-plaque">
+      <div class="tomb-ornament" aria-hidden="true">&#10022;</div>
+      <h1 class="tomb-title">
+        <span class="tomb-line">Here lies</span>
+        <span class="tomb-line">Jingquan Cao's trivial pursuit</span>
+        <span class="tomb-line">for a mathematical career</span>
+      </h1>
+      <p class="tomb-dates">2018 Sep to 2026 Aug</p>
+      <div class="tomb-rule" aria-hidden="true"></div>
+      <p class="tomb-epitaph">a failed mathematician <span id="mobile-trigger" class="secret-trigger">wannabe</span></p>
+    </div>
   </header>
 
-  <div style="display: none;">
-    <h1>Unknow/Undecided Main Header</h1>
-    <div class='math'>\(\text{life} = \displaystyle\int_{\text{birth}}^{\text{death}}\text{math } dt\)</div>
-    <p>under development to be my personal webpage</p>
-    <p>People who stopped doing mathematics had "died", while people who died had "left". -- Paul Erd&oumls, from Wikipedia<p> -->
-  
-  
-    <div>
-      <h2>Things</h2>
-      <div class="list_of_work">
-        <!-- Notes for Marcus_s Number Field -->
-        <h3>Notes for Marcus's Number Fields</h3>
-        <p>last update at Oct 4th, 2025<p>
-        <p>discription: Unfinished, so far upto and including Chapter 4 Exercises</p>
-        <div>
-          <a href="https://github.com/jqConnor/jqconnor.github.io/releases/download/v0.1/Notes.for.Marcus_s.Number.Fields.pdf" download class="btn download">Download</a>
+  <!-- Subtle modal prompt (opened by clicking/tapping "wannabe" three times) -->
+  <div id="secret-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">Knock at the Tomb</h2>
+      <p class="modal-hint">Enter the secret word to look inside.</p>
+      <form id="secret-form" class="modal-form" autocomplete="off">
+        <input
+          id="secret-input"
+          class="modal-input"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="Secret word"
+          aria-label="Secret word"
+        >
+        <p id="secret-feedback" class="modal-feedback" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Enter</button>
+          <button id="modal-cancel" type="button" class="btn btn-secondary">Close</button>
         </div>
-      </div>
-    </div>
-
-    <!-- Contact Information -->
-    <div>
-    <h2>Contact Information</h2>
-      <div class='contact_information'>
-        <p>E-mail&nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;&nbsp; connorcaojq@qq.com</p>
-        <p>Other places you might see me: <a href="https://minesweeper.online/player/47058809">minesweepr online</a>, <a href="https://boardgamearena.com/player?id=90800877">board game arena</a>, <a href="https://steamcommunity.com/profiles/76561198326772027/">steam</a>, <a href="https://discord.com/users/connor_loveboardgame">discord</a>
-      </div>
-    </div>
-  
-    <!-- trivia -->
-    <div>
-    <h2>Trivia</h2>
-      <div class='trivia'>
-        <p>· have played against Tord Reklev in Pokemon TCG tournament during Swiss Round</p>
-        <p>· have played BattleBlock Theater for over 500 hours, which is my first game on Steam</p>
-        <p>· can memorize the digit of \(\pi\) up to around 160 digits</p>
-        <p>· enjoy playing boardgames very much though very bad at many games, recently played Agricola: Revised Edition, Dune: Imperium Uprising, Hanabi</p>
-        <p>· played a 37-player Spirit Island game in person</p>
-        <p>· should have thought more meaningful things to put here</p>
-        <p>· too much to learn, yet too little brain</p>
-      </div>
+      </form>
     </div>
   </div>
+
+  <!-- Hidden personal webpage revealed underneath -->
+  <main id="tomb-interior" class="tomb-interior" data-secret="math73" hidden>
+    <div class="interior-divider" aria-hidden="true">
+      <span></span>
+      <em>&#10022;</em>
+      <span></span>
+    </div>
+
+    <section class="intro-section">
+      <h2 class="interior-title">Welcome to the Inside of My Tomb</h2>
+
+      <div class="math-epigraph">
+        \[\text{life} = \int_{\text{birth}}^{\text{death}} \text{math}\,dt\]
+      </div>
+
+      <blockquote class="epigraph-quote">
+        <p>&ldquo;People who stopped doing mathematics had &lsquo;died&rsquo;, while people who died had &lsquo;left&rsquo;.&rdquo;</p>
+        <footer>&mdash; Paul Erd&ouml;s, from Wikipedia</footer>
+      </blockquote>
+    </section>
+
+    <!-- Things -->
+    <section class="content-section" aria-labelledby="things-heading">
+      <h3 id="things-heading" class="section-heading">Things</h3>
+
+      <div class="work-list">
+        <article class="work-card">
+          <div class="work-header">
+            <h4 class="work-title">Master's Research Paper: <em>Sums of Squares and Sums of Cubes</em></h4>
+            <p class="work-meta">August 12, 2026 &middot; Department of Pure Mathematics, University of Waterloo &middot; Supervised by Dr. Yu-Ru Liu</p>
+          </div>
+          <p class="work-desc">
+            An expository introduction to additive number theory covering Lagrange's four-square theorem,
+            Gauss's three-square theorem via binary and ternary quadratic forms, the Wieferich&ndash;Kempner
+            theorem on sums of nine cubes, and Linnik's theorem (\(G(3) \le 7\)) for sufficiently large integers,
+            along with Python verification of computational base cases.
+          </p>
+          <div class="work-actions">
+            <a href="https://drive.google.com/file/d/1m5wbFmTUiWEb1R3UHlgIgipIkEEB0r15/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View PDF</a>
+            <a href="https://drive.google.com/uc?export=download&id=1m5wbFmTUiWEb1R3UHlgIgipIkEEB0r15" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-header">
+            <h4 class="work-title">Notes for Marcus's <em>Number Fields</em></h4>
+            <p class="work-meta">Last updated: October 4, 2025 &middot; Personal Notes</p>
+          </div>
+          <p class="work-desc">
+            Unfinished personal notes and exercise solutions for Daniel A. Marcus's <em>Number Fields</em>,
+            currently covering up to and including the Chapter 4 exercises.
+          </p>
+          <div class="work-actions">
+            <a href="https://drive.google.com/file/d/1bUNljfVCP0FmZx7L3XJm81E5NYdbANRx/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View PDF</a>
+            <a href="https://drive.google.com/uc?export=download&id=1bUNljfVCP0FmZx7L3XJm81E5NYdbANRx" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-header">
+            <h4 class="work-title">MAT495 Reading Course: <em>Introduction to the \(p\)-adic Numbers</em></h4>
+            <p class="work-meta">August 21, 2023 &middot; Department of Mathematics, University of Toronto &middot; Supervised by Dr. Daniel Johnstone</p>
+          </div>
+          <p class="work-desc">
+            Expository final project notes introducing the \(p\)-adic integers \(\mathbb{Z}_p\) and \(\mathbb{Q}_p\),
+            comparing the metric and inverse-limit topologies, proving uniqueness of the Haar measure on \(\mathbb{Q}_p\),
+            and briefly surveying \(p\)-adic analytic manifolds and the ad&egrave;les of \(\mathbb{Q}\).
+          </p>
+          <div class="work-actions">
+            <a href="https://drive.google.com/file/d/1-M_aRNVof782yHPhwpFkdbJ4XMlWD7U5/view" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View PDF</a>
+            <a href="https://drive.google.com/uc?export=download&id=1-M_aRNVof782yHPhwpFkdbJ4XMlWD7U5" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="content-section" aria-labelledby="education-heading">
+      <h3 id="education-heading" class="section-heading">Education</h3>
+      <ul class="education-list">
+        <li class="education-item">
+          <div class="education-main">
+            <h4 class="education-degree">Master of Mathematics</h4>
+            <p class="education-school">Department of Pure Mathematics, University of Waterloo</p>
+          </div>
+          <p class="education-dates">Fall 2025 &ndash; Spring 2026</p>
+        </li>
+        <li class="education-item">
+          <div class="education-main">
+            <h4 class="education-degree">Bachelor of Science in Mathematics</h4>
+            <p class="education-school">Department of Mathematics, University of Toronto</p>
+          </div>
+          <p class="education-dates">Fall 2018 &ndash; Winter 2024</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="content-section" aria-labelledby="contact-heading">
+      <h3 id="contact-heading" class="section-heading">Contact Information</h3>
+      <div class="contact-block">
+        <p class="contact-email">
+          <span class="contact-label">Email:</span>
+          <a href="mailto:connorcaojq@qq.com">connorcaojq@qq.com</a>
+        </p>
+        <div class="contact-elsewhere">
+          <p class="contact-elsewhere-label">Other places you can find me:</p>
+          <div class="social-links">
+            <a href="https://minesweeper.online/player/47058809" target="_blank" rel="noopener noreferrer" class="chip-link">Minesweeper Online <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://boardgamearena.com/player?id=90800877" target="_blank" rel="noopener noreferrer" class="chip-link">Board Game Arena <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://steamcommunity.com/profiles/76561198326772027/" target="_blank" rel="noopener noreferrer" class="chip-link">Steam <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://discord.com/users/connor_loveboardgame" target="_blank" rel="noopener noreferrer" class="chip-link">Discord <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trivia -->
+    <section class="content-section" aria-labelledby="trivia-heading">
+      <h3 id="trivia-heading" class="section-heading">Trivia</h3>
+      <ul class="trivia-list">
+        <li>Played against <a href="https://limitlesstcg.com/players/86" target="_blank" rel="noopener noreferrer" class="subtle-link">Tord Reklev</a> in the Swiss rounds of a Pok&eacute;mon TCG tournament.</li>
+        <li>Played <em>BattleBlock Theater</em> for over 500 hours &mdash; my very first game on Steam.</li>
+        <li>Can memorize the digits of \(\pi\) up to around 160 digits.</li>
+        <li>Enjoy playing board games very much despite being quite bad at many of them.</li>
+        <li>Played a 37-player game of <em>Spirit Island</em> in person.</li>
+        <li>Should have thought of more meaningful things to put here.</li>
+        <li>Too much to learn, yet too little brain.</li>
+      </ul>
+    </section>
+
+    <!-- AI Acknowledgement -->
+    <section class="content-section" aria-labelledby="ai-heading">
+      <h3 id="ai-heading" class="section-heading">AI Acknowledgement</h3>
+      <p class="section-text">
+        This webpage was built with AI assistance.
+      </p>
+    </section>
+
+    <!-- Bottom return button -->
+    <footer class="interior-footer">
+      <button id="return-tombstone" class="btn btn-secondary btn-return" type="button">&uarr; Return to the Tombstone</button>
+    </footer>
+  </main>
 </body>
 
 </html>
